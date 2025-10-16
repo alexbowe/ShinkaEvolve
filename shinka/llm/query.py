@@ -207,18 +207,18 @@ def query(
     client, model_name = get_client_llm(
         model_name, structured_output=output_model is not None
     )
-    if original_model_name in CLAUDE_MODELS.keys() or "anthropic" in original_model_name:
+    if model_name in CLAUDE_MODELS.keys() or "anthropic" in model_name:
         query_fn = query_anthropic
-    elif original_model_name in OPENAI_MODELS.keys():
+    elif model_name in OPENAI_MODELS.keys():
         query_fn = query_openai
-    elif original_model_name in DEEPSEEK_MODELS.keys():
+    elif model_name in DEEPSEEK_MODELS.keys():
         query_fn = query_deepseek
-    elif original_model_name in GEMINI_MODELS.keys():
+    elif model_name in GEMINI_MODELS.keys():
         query_fn = query_gemini
     elif original_model_name in GROQ_MODELS.keys():
         query_fn = query_groq
     else:
-        raise ValueError(f"Model {original_model_name} not supported.")
+        raise ValueError(f"Model {model_name} not supported.")
     result = query_fn(
         client,
         model_name,
